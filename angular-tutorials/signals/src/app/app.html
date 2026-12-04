@@ -1,0 +1,19 @@
+<main class="user-profile">
+  <p class="eyebrow">Angular Signals</p>
+  <h1>User Dashboard</h1>
+  <div class="status-indicator" [class]="'status-indicator ' + userStatus()">
+    <span class="status-dot"></span> Status: {{ userStatus() }}
+  </div>
+  <section class="status-info">
+    <p><strong>Notifications:</strong> {{ notificationsEnabled() ? 'Enabled' : 'Disabled' }}</p>
+    <button class="secondary" (click)="toggleNotifications()">{{ notificationsEnabled() ? 'Disable' : 'Enable' }} notifications</button>
+    <p><strong>Message:</strong> {{ statusMessage() }}</p>
+    <p><strong>Within working hours:</strong> {{ isWithinWorkingHours() ? 'Yes' : 'No' }}</p>
+  </section>
+  <div class="status-controls">
+    <button (click)="setStatus('online')" [disabled]="userStatus() === 'online'">Go Online</button>
+    <button (click)="setStatus('away')" [disabled]="userStatus() === 'away'">Set Away</button>
+    <button (click)="setStatus('offline')" [disabled]="userStatus() === 'offline'">Go Offline</button>
+    <button class="secondary" (click)="toggleStatus()">Toggle Online / Offline</button>
+  </div>
+</main>

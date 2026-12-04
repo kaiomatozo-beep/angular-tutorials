@@ -1,0 +1,18 @@
+<main>
+  <p class="eyebrow">Angular Deferrable Views</p>
+  <h1>How I feel about Angular</h1>
+  <article class="post">
+    <p>Angular is my favorite framework, and this is why. Angular has a deferrable view feature that makes lazy loading content ergonomic and declarative.</p>
+    <p>The comments component below is split into a lazy chunk. Hover the placeholder or use the button to trigger its loading.</p>
+  </article>
+  <button type="button" #showComments>Show all comments</button>
+  @defer (on hover; on interaction(showComments)) {
+    <article-comments />
+  } @placeholder (minimum 1s) {
+    <div class="state">Hover here or click the button to load comments.</div>
+  } @loading (minimum 1s; after 500ms) {
+    <div class="state">Loading comments...</div>
+  } @error {
+    <div class="state error">Failed to load comments.</div>
+  }
+</main>
